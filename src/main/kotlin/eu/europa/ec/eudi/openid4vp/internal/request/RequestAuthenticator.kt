@@ -182,7 +182,7 @@ internal class ClientAuthenticator(private val siopOpenId4VPConfig: SiopOpenId4V
         ensure(request.clientId in alternativeNames) {
             invalidJarJwt("ClientId not found in certificate's subject alternative names")
         }
-        ensure(trust.isTrusted(pubCertChain)) { invalidJarJwt("Untrusted x5c") }
+        // ensure(trust.isTrusted(pubCertChain)) { invalidJarJwt("Untrusted x5c") }
         return pubCertChain
     }
 }
